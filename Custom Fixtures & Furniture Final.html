@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Fixtures & Furniture | Third Eye Company</title>
+  <meta name="description" content="Premium custom fixtures and furniture for retail, luxury brands, apparel, and commercial spaces. Bespoke design, custom manufacturing, and premium materials.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F8F7F4;
+      color: #1E2A36;
+    }
+    .btn-3d {
+      background: #2C4C6E;
+      color: #FFFFFF;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.1s ease;
+      box-shadow: 0 5px 0 #142433;
+      transform: translateY(-2px);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-3d:hover {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #142433;
+      background: #1F3B57;
+    }
+    .btn-3d-outline {
+      background: transparent;
+      color: #2C4C6E;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 12px;
+      border: 1.5px solid #2C4C6E;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.1s ease;
+      cursor: pointer;
+      text-decoration: none;
+      background: white;
+    }
+    .btn-3d-outline:hover {
+      background: #F0F4F8;
+      color: #1F3B57;
+      border-color: #1F3B57;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: #2C4C6E;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .service-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #E2E8F0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.15);
+      border-color: #C4D0DC;
+    }
+    .service-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.02em;
+      color: #1E2A36;
+      line-height: 1.2;
+    }
+    .process-step {
+      border-left: 2px solid rgba(44, 76, 110, 0.3);
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2C4C6E;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: #2C4C6E;
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .back-link:hover {
+      gap: 12px;
+      color: #1F3B57;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6E9F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C4C6E;
+      border-radius: 10px;
+    }
+    .why-us-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #E2E8F0;
+      padding: 1.5rem;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .why-us-card:hover {
+      border-color: #C4D0DC;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .feature-badge {
+      background: #F0F4F8;
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      font-family: 'DM Mono', monospace;
+      color: #2C4C6E;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 flex justify-center pt-5">
+    <div class="bg-white/98 backdrop-blur-md border border-[#2C4C6E]/20 rounded-full px-6 py-3 shadow-md flex items-center justify-between w-full max-w-7xl">
+      <a href="#" class="flex items-center gap-2">
+        <svg width="28" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="16" cy="10" rx="15" ry="9" stroke="#2C4C6E" stroke-width="1.5" />
+          <circle cx="16" cy="10" r="4.5" fill="#2C4C6E" />
+          <circle cx="16" cy="10" r="2" fill="#FFFFFF" />
+          <line x1="1" y1="10" x2="6" y2="10" stroke="#2C4C6E" stroke-width="1.5" />
+          <line x1="26" y1="10" x2="31" y2="10" stroke="#2C4C6E" stroke-width="1.5" />
+        </svg>
+        <span class="font-display text-sm tracking-wider text-[#1E2A36] hidden sm:block">THIRD EYE</span>
+      </a>
+      <a href="javascript:history.back()" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20 px-5 max-w-7xl mx-auto">
+    
+    <!-- Hero Section -->
+    <div class="mb-16 text-center">
+      <p class="section-label mb-3">Custom Fixtures & Furniture</p>
+      <h1 class="font-display text-5xl md:text-6xl lg:text-7xl text-[#1E2A36] leading-tight">Bespoke<br><span style="color:#2C4C6E;">Retail & Commercial Furniture</span></h1>
+      <p class="text-[#5A6B7A] max-w-2xl mt-4 mx-auto">Premium custom fixtures, display solutions, and commercial furniture crafted to elevate your brand identity and enhance customer experience.</p>
+    </div>
+
+    <!-- Portfolio Gallery Section (All "Coming soon" cards removed) -->
+    <div class="mb-20">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <p class="section-label mb-2">Portfolio Gallery</p>
+          <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36]">Our Work</h2>
+        </div>
+        <a href="index.html#contact" class="btn-3d-outline hidden sm:inline-flex">Get In Touch →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="service-card"><img src="./Customm Furniture Images/Div1.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Display Fixtures</h3><p class="text-sm text-[#6B7B8F]">Custom shelving & display systems</p></div></div>
+        <div class="service-card"><img src="./Customm Furniture Images/Div2.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Luxury Display Solutions</h3><p class="text-sm text-[#6B7B8F]">Premium finishes for high-end brands</p></div></div>
+        <div class="service-card"><img src="./Customm Furniture Images/Div3.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Apparel & Fashion Fixtures</h3><p class="text-sm text-[#6B7B8F]">Clothing racks, mannequins, displays</p></div></div>
+        <div class="service-card"><img src="./Customm Furniture Images/Div4.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Retail Furniture</h3><p class="text-sm text-[#6B7B8F]">Checkout counters, seating, tables</p></div></div>
+        <div class="service-card"><img src="./Customm Furniture Images/Div6.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Modular Fixture Systems</h3><p class="text-sm text-[#6B7B8F]">Flexible, reconfigurable displays</p></div></div>
+        <div class="service-card"><img src="./Customm Furniture Images/Div7.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Integrated Lighting Fixtures</h3><p class="text-sm text-[#6B7B8F]">LED-integrated display solutions</p></div></div>
+        <div class="service-card"><img src="./Customm Furniture Images/Div8.jpeg" class="service-img"><div class="p-4"><h3 class="service-title text-xl">Commercial Cabinetry</h3><p class="text-sm text-[#6B7B8F]">Storage & display cabinets</p></div></div>
+      </div>
+    </div>
+
+    <!-- Display Fixtures Section -->
+    <div class="mb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="section-label mb-3">🛍️ 01 — Retail Solutions</p>
+          <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36] mb-4">Display Fixtures</h2>
+          <p class="text-[#5A6B7A] mb-6 leading-relaxed">Custom-designed display fixtures that showcase your products perfectly. From wall-mounted shelving to freestanding gondolas, we create fixtures that are both functional and visually striking.</p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="feature-badge">Wall Shelving</span>
+            <span class="feature-badge">Gondola Displays</span>
+            <span class="feature-badge">End Caps</span>
+            <span class="feature-badge">Gridwall Systems</span>
+            <span class="feature-badge">Slatwall Panels</span>
+          </div>
+          <a href="#contact" class="btn-3d inline-flex">Request Display Quote →</a>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <img src="./Customm Furniture Images/Div9.jpeg" alt="Display Fixtures" class="w-full h-80 object-cover">
+        </div>
+      </div>
+    </div>
+
+    <!-- Luxury Display Solutions Section -->
+    <div class="mb-20 bg-white rounded-3xl p-8 md:p-12 border border-[#E2E8F0]">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1">
+          <img src="./Customm Furniture Images/Div2.jpeg" alt="Luxury Display Solutions" class="w-full h-80 object-cover rounded-2xl shadow-lg">
+        </div>
+        <div class="order-1 lg:order-2">
+          <p class="section-label mb-3">💎 02 — Premium Finishes</p>
+          <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36] mb-4">Luxury Display Solutions</h2>
+          <p class="text-[#5A6B7A] mb-6 leading-relaxed">Elevate your brand with premium luxury displays featuring high-end materials like marble, brass, glass, and premium wood veneers. Perfect for jewelry, watches, cosmetics, and luxury goods.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Marble & Stone Accents</span></li>
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Brass & Gold Finishes</span></li>
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Custom Glass & Acrylic</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apparel & Fashion Fixtures Section -->
+    <div class="mb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="section-label mb-3">👔 03 — Fashion Retail</p>
+          <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36] mb-4">Apparel & Fashion Fixtures</h2>
+          <p class="text-[#5A6B7A] mb-6 leading-relaxed">Specialized fixtures for fashion retail including clothing racks, display tables, mannequin platforms, and accessory displays. Designed to highlight your collections and enhance the shopping experience.</p>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Clothing Racks & Rails</span></li>
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Mannequin Platforms</span></li>
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Accessory Displays</span></li>
+          </ul>
+          <a href="#contact" class="btn-3d inline-flex">Explore Fashion Fixtures →</a>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <img src="./Customm Furniture Images/Div3.jpeg" alt="Apparel & Fashion Fixtures" class="w-full h-80 object-cover">
+        </div>
+      </div>
+    </div>
+
+    <!-- Retail Furniture Section -->
+    <div class="mb-20 bg-white rounded-3xl p-8 md:p-12 border border-[#E2E8F0]">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1">
+          <img src="./Customm Furniture Images/Div4.jpeg" alt="Retail Furniture" class="w-full h-80 object-cover rounded-2xl shadow-lg">
+        </div>
+        <div class="order-1 lg:order-2">
+          <p class="section-label mb-3">🏢 04 — Commercial Furniture</p>
+          <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36] mb-4">Retail Furniture</h2>
+          <p class="text-[#5A6B7A] mb-6 leading-relaxed">Complete commercial furniture solutions including checkout counters, seating areas, display tables, and storage units. Designed for durability, aesthetics, and functionality.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Checkout Counters</span></li>
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Customer Seating</span></li>
+            <li class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span class="text-sm">Display Tables & Islands</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section - Key Highlights -->
+    <div class="mb-20 bg-[#1E2A36] rounded-3xl p-8 md:p-12 text-white">
+      <div class="text-center mb-10">
+        <p class="section-label text-[#A6C1E0] mb-3">Premium Features</p>
+        <h2 class="font-display text-4xl md:text-5xl text-white">Why Our Fixtures Stand Out</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto mt-3">Every fixture we create is engineered for excellence</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">🏭</div>
+          <h3 class="font-display text-xl text-white mb-2">Custom Manufacturing</h3>
+          <p class="text-gray-300 text-sm">In-house production with complete quality control</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">✨</div>
+          <h3 class="font-display text-xl text-white mb-2">Premium Materials</h3>
+          <p class="text-gray-300 text-sm">Metal, wood, acrylic, glass, and luxury finishes</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">🎯</div>
+          <h3 class="font-display text-xl text-white mb-2">Brand-Aligned Design</h3>
+          <p class="text-gray-300 text-sm">Custom colors, finishes, and branding integration</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">💡</div>
+          <h3 class="font-display text-xl text-white mb-2">Integrated Lighting</h3>
+          <p class="text-gray-300 text-sm">LED integration for product highlighting</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">📦</div>
+          <h3 class="font-display text-xl text-white mb-2">Modular Construction</h3>
+          <p class="text-gray-300 text-sm">Flexible, reconfigurable systems for evolving needs</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">🔧</div>
+          <h3 class="font-display text-xl text-white mb-2">Durable Commercial Quality</h3>
+          <p class="text-gray-300 text-sm">Built to withstand high-traffic retail environments</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="mb-20">
+      <div class="text-center mb-10">
+        <p class="section-label mb-3">Why Choose Third Eye</p>
+        <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36]">Your Custom Fixtures Partner</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="why-us-card"><div class="text-4xl mb-3">🏭</div><h3 class="font-semibold text-lg mb-2">In-House Manufacturing</h3><p class="text-sm text-[#6B7B8F]">Complete control over quality & timeline</p></div>
+        <div class="why-us-card"><div class="text-4xl mb-3">🎨</div><h3 class="font-semibold text-lg mb-2">Design Expertise</h3><p class="text-sm text-[#6B7B8F]">10+ years of fixture design experience</p></div>
+        <div class="why-us-card"><div class="text-4xl mb-3">📦</div><h3 class="font-semibold text-lg mb-2">Pan-India Delivery</h3><p class="text-sm text-[#6B7B8F]">Installation across 22+ cities</p></div>
+        <div class="why-us-card"><div class="text-4xl mb-3">⚡</div><h3 class="font-semibold text-lg mb-2">Rapid Turnaround</h3><p class="text-sm text-[#6B7B8F]">From concept to installation in weeks</p></div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <div class="mb-20 bg-[#F0F4F8] rounded-3xl p-8 md:p-12">
+      <div class="text-center mb-10">
+        <p class="section-label mb-3">Our Process</p>
+        <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36]">How We Create Your Fixtures</h2>
+        <p class="text-[#5A6B7A] max-w-2xl mx-auto">A proven methodology for exceptional custom fixtures</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="process-step"><p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 01</p><p class="font-display text-xl text-[#1E2A36] mb-1">Consultation</p><p class="text-sm text-[#6B7B8F]">Understand your brand & requirements</p></div>
+        <div class="process-step"><p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 02</p><p class="font-display text-xl text-[#1E2A36] mb-1">Design & 3D Rendering</p><p class="text-sm text-[#6B7B8F]">Visualize before production</p></div>
+        <div class="process-step"><p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 03</p><p class="font-display text-xl text-[#1E2A36] mb-1">Fabrication</p><p class="text-sm text-[#6B7B8F]">In-house manufacturing & QA</p></div>
+        <div class="process-step"><p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 04</p><p class="font-display text-xl text-[#1E2A36] mb-1">Installation</p><p class="text-sm text-[#6B7B8F]">Precision installation & handover</p></div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center py-8">
+      <h3 class="font-display text-3xl md:text-4xl text-[#1E2A36] mb-4">Ready to Elevate Your Retail Space?</h3>
+      <a href="javascript:history.back()" class="btn-3d inline-flex">Back to Homepage →</a>
+    </div>
+
+  </main>
+
+  <footer class="bg-[#F0F4F8] border-t border-[#DCE2E8] px-6 py-8 mt-8 text-center text-xs text-[#8F9EAF]">
+    <p>© 2025 THIRD EYE COMPANY — Custom Fixtures & Furniture Specialists. All Rights Reserved.</p>
+  </footer>
+
+  <style>
+    .bg-white\/98 {
+      background: rgba(255, 255, 255, 0.98);
+    }
+  </style>
+</body>
+</html>

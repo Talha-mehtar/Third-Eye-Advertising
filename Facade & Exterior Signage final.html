@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Facade & Exterior Signage | Third Eye Company</title>
+  <meta name="description"
+    content="Complete facade and exterior signage solutions: channel letters, monument signs, pylon signs, pole signs, and plaza signs. Custom manufacturing and installation.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F8F7F4;
+      color: #1E2A36;
+    }
+
+    .btn-3d {
+      background: #2C4C6E;
+      color: #FFFFFF;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.1s ease;
+      box-shadow: 0 5px 0 #142433;
+      transform: translateY(-2px);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-3d:hover {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #142433;
+      background: #1F3B57;
+    }
+
+    .btn-3d-outline {
+      background: transparent;
+      color: #2C4C6E;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 12px;
+      border: 1.5px solid #2C4C6E;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.1s ease;
+      cursor: pointer;
+      text-decoration: none;
+      background: white;
+    }
+
+    .btn-3d-outline:hover {
+      background: #F0F4F8;
+      color: #1F3B57;
+      border-color: #1F3B57;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: #2C4C6E;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #E2E8F0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.15);
+      border-color: #C4D0DC;
+    }
+
+    /* CAROUSEL STYLES - PERFECT 100% SLIDE COVERAGE */
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #eef2f5;
+      aspect-ratio: 16 / 11;
+      /* consistent ratio ~260px on desktop */
+    }
+
+    /* Ensures track takes exact width of container */
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      flex: 0 0 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Navigation Buttons - appear only on card hover */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      font-family: monospace;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease, background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .service-card:hover .carousel-btn {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(0, 0, 0, 0.9);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .carousel-btn-prev {
+      left: 12px;
+    }
+
+    .carousel-btn-next {
+      right: 12px;
+    }
+
+    /* Dots styles */
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(5px);
+      padding: 6px 14px;
+      border-radius: 40px;
+      pointer-events: auto;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background: #FFD966;
+      width: 24px;
+      border-radius: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .carousel-dot:hover {
+      background: #FFD966;
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 768px) {
+      .carousel-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+      }
+
+      .carousel-dots {
+        bottom: 8px;
+        gap: 6px;
+        padding: 4px 10px;
+      }
+
+      .carousel-dot.active {
+        width: 18px;
+      }
+    }
+
+    .bg-white\/98 {
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .service-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.3px;
+    }
+
+    /* Prevent any accidental overflow */
+    .service-card>div:first-child {
+      min-height: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header / Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 flex justify-center pt-5">
+    <div
+      class="bg-white/98 backdrop-blur-md border border-[#2C4C6E]/20 rounded-full px-6 py-3 shadow-md flex items-center justify-between w-full max-w-7xl">
+      <a href="#" class="flex items-center gap-2">
+        <svg width="28" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="16" cy="10" rx="15" ry="9" stroke="#2C4C6E" stroke-width="1.5" />
+          <circle cx="16" cy="10" r="4.5" fill="#2C4C6E" />
+          <circle cx="16" cy="10" r="2" fill="#FFFFFF" />
+          <line x1="1" y1="10" x2="6" y2="10" stroke="#2C4C6E" stroke-width="1.5" />
+          <line x1="26" y1="10" x2="31" y2="10" stroke="#2C4C6E" stroke-width="1.5" />
+        </svg>
+        <span class="font-display text-sm tracking-wider text-[#1E2A36] hidden sm:block">THIRD EYE</span>
+      </a>
+      <a href="javascript:history.back()" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20 px-5 max-w-7xl mx-auto">
+
+    <!-- Hero Section -->
+    <div class="mb-16 text-center">
+      <p class="section-label mb-3">Facade & Exterior Signage</p>
+      <h1 class="font-display text-5xl md:text-6xl lg:text-7xl text-[#1E2A36] leading-tight">Make Your Brand<br><span
+          style="color:#2C4C6E;">Impossible to Ignore</span></h1>
+      <p class="text-[#5A6B7A] max-w-2xl mt-4 mx-auto">Premium exterior signage solutions including channel letters,
+        monument signs, pylon signs, and more. Custom manufactured and installed across India.</p>
+
+    </div>
+
+    <!-- Portfolio Gallery Section - Channel Letters & Dimensional Signs -->
+    <div class="mb-20">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <p class="section-label mb-2">Channel Letters & Dimensional Signs</p>
+          <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36]">Illuminated & 3D Letters</h2>
+        </div>
+        <a href="index.html#contact" class="btn-3d-outline hidden sm:inline-flex">Request Quote →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="channel-letters-grid"></div>
+    </div>
+
+    <!-- Features Section - Key Highlights -->
+    <div class="mb-20 bg-[#1E2A36] rounded-3xl p-8 md:p-12 text-white">
+      <div class="text-center mb-10">
+        <p class="section-label text-[#A6C1E0] mb-3">Premium Features</p>
+        <h2 class="font-display text-4xl md:text-5xl text-white">Why Our Signage Stands Out</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto mt-3">Every sign we create is engineered for impact and durability</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">🏭</div>
+          <h3 class="font-display text-xl text-white mb-2">Custom Manufacturing</h3>
+          <p class="text-gray-300 text-sm">In-house production with complete quality control</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">✨</div>
+          <h3 class="font-display text-xl text-white mb-2">Premium Materials</h3>
+          <p class="text-gray-300 text-sm">Aluminum, stainless steel, acrylic, LED lighting</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">💡</div>
+          <h3 class="font-display text-xl text-white mb-2">Energy-Efficient LED</h3>
+          <p class="text-gray-300 text-sm">Long-lasting, low-maintenance illumination</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">🔧</div>
+          <h3 class="font-display text-xl text-white mb-2">Weather-Resistant</h3>
+          <p class="text-gray-300 text-sm">Built to withstand all weather conditions</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">🎯</div>
+          <h3 class="font-display text-xl text-white mb-2">Brand-Aligned Design</h3>
+          <p class="text-gray-300 text-sm">Custom colors, fonts, and finishes</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center border border-white/20">
+          <div class="w-12 h-12 bg-[#FFD966]/20 rounded-full flex items-center justify-center mx-auto mb-3">📦</div>
+          <h3 class="font-display text-xl text-white mb-2">Pan-India Installation</h3>
+          <p class="text-gray-300 text-sm">Professional installation across 22+ cities</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="mb-20">
+      <div class="text-center mb-10">
+        <p class="section-label mb-3">Why Choose Third Eye</p>
+        <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36]">Your Signage Partner</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="why-us-card">
+          <div class="text-4xl mb-3">🏭</div>
+          <h3 class="font-semibold text-lg mb-2">In-House Manufacturing</h3>
+          <p class="text-sm text-[#6B7B8F]">Complete control over quality & timeline</p>
+        </div>
+        <div class="why-us-card">
+          <div class="text-4xl mb-3">🎨</div>
+          <h3 class="font-semibold text-lg mb-2">Design Expertise</h3>
+          <p class="text-sm text-[#6B7B8F]">10+ years of signage design experience</p>
+        </div>
+        <div class="why-us-card">
+          <div class="text-4xl mb-3">📦</div>
+          <h3 class="font-semibold text-lg mb-2">Pan-India Delivery</h3>
+          <p class="text-sm text-[#6B7B8F]">Installation across 22+ cities</p>
+        </div>
+        <div class="why-us-card">
+          <div class="text-4xl mb-3">⚡</div>
+          <h3 class="font-semibold text-lg mb-2">Rapid Turnaround</h3>
+          <p class="text-sm text-[#6B7B8F]">From design to installation in weeks</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <div class="mb-20 bg-[#F0F4F8] rounded-3xl p-8 md:p-12">
+      <div class="text-center mb-10">
+        <p class="section-label mb-3">Our Process</p>
+        <h2 class="font-display text-4xl md:text-5xl text-[#1E2A36]">How We Create Your Signage</h2>
+        <p class="text-[#5A6B7A] max-w-2xl mx-auto">A proven methodology for exceptional exterior signage</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="process-step">
+          <p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 01</p>
+          <p class="font-display text-xl text-[#1E2A36] mb-1">Consultation & Site Survey</p>
+          <p class="text-sm text-[#6B7B8F]">Assess location, permits, and requirements</p>
+        </div>
+        <div class="process-step">
+          <p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 02</p>
+          <p class="font-display text-xl text-[#1E2A36] mb-1">Design & 3D Rendering</p>
+          <p class="text-sm text-[#6B7B8F]">Visualize your signage before production</p>
+        </div>
+        <div class="process-step">
+          <p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 03</p>
+          <p class="font-display text-xl text-[#1E2A36] mb-1">Fabrication</p>
+          <p class="text-sm text-[#6B7B8F]">In-house manufacturing & quality assurance</p>
+        </div>
+        <div class="process-step">
+          <p class="font-mono text-xs text-[#2C4C6E] mb-2">STEP 04</p>
+          <p class="font-display text-xl text-[#1E2A36] mb-1">Installation & Handover</p>
+          <p class="text-sm text-[#6B7B8F]">Professional installation & final inspection</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center py-8">
+      <h3 class="font-display text-3xl md:text-4xl text-[#1E2A36] mb-4">Ready to Make Your Brand Impossible to Ignore?
+      </h3>
+      <a href="javascript:history.back()" class="btn-3d inline-flex">Back to Homepage →</a>
+    </div>
+
+  </main>
+
+  <footer class="bg-[#F0F4F8] border-t border-[#DCE2E8] px-6 py-8 mt-8 text-center text-xs text-[#8F9EAF]">
+    <p>© 2025 THIRD EYE COMPANY — Facade & Exterior Signage Specialists. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // PROFESSIONAL CAROUSEL: 100% width per slide, smooth transitions, per-card hover auto-slide (smooth & seamless)
+    // with ability to pause auto on hover over buttons/dots? but all good.
+
+    class SmoothCarousel {
+      constructor(cardElement, images, titleText, descText) {
+        this.card = cardElement;
+        this.images = images;
+        this.currentIndex = 0;
+        this.totalSlides = images.length;
+        this.autoInterval = null;
+        this.isHovering = false;
+        this.isPlaying = false;
+
+        this.buildDOM(titleText, descText);
+        this.attachEventListeners();
+      }
+
+      buildDOM(titleText, descText) {
+        // Carousel container
+        this.container = document.createElement('div');
+        this.container.className = 'carousel-container';
+
+        this.track = document.createElement('div');
+        this.track.className = 'carousel-track';
+
+        // Create slides (each takes full 100% width)
+        for (let i = 0; i < this.images.length; i++) {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+          const img = document.createElement('img');
+          img.src = this.images[i];
+          img.alt = `${titleText} - ${i + 1}`;
+          img.loading = 'lazy';
+          slide.appendChild(img);
+          this.track.appendChild(slide);
+        }
+
+        this.container.appendChild(this.track);
+
+        // Prev / Next buttons
+        this.prevBtn = document.createElement('button');
+        this.prevBtn.className = 'carousel-btn carousel-btn-prev';
+        this.prevBtn.innerHTML = '‹';
+        this.nextBtn = document.createElement('button');
+        this.nextBtn.className = 'carousel-btn carousel-btn-next';
+        this.nextBtn.innerHTML = '›';
+        this.container.appendChild(this.prevBtn);
+        this.container.appendChild(this.nextBtn);
+
+        // Dots
+        this.dotsContainer = document.createElement('div');
+        this.dotsContainer.className = 'carousel-dots';
+        this.dots = [];
+        for (let i = 0; i < this.totalSlides; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'carousel-dot';
+          if (i === 0) dot.classList.add('active');
+          dot.dataset.index = i;
+          this.dotsContainer.appendChild(dot);
+          this.dots.push(dot);
+        }
+        this.container.appendChild(this.dotsContainer);
+
+        // Content area
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'p-4';
+        const titleElem = document.createElement('h3');
+        titleElem.className = 'service-title';
+        titleElem.innerText = titleText;
+        const descElem = document.createElement('p');
+        descElem.className = 'text-sm text-[#6B7B8F] mt-2';
+        descElem.innerText = descText;
+        contentDiv.appendChild(titleElem);
+        contentDiv.appendChild(descElem);
+
+        this.card.appendChild(this.container);
+        this.card.appendChild(contentDiv);
+
+        // initial update (no transition initially to avoid glitch)
+        this.updateCarousel(false);
+      }
+
+      updateCarousel(useTransition = true) {
+        if (useTransition) {
+          this.track.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        } else {
+          this.track.style.transition = 'none';
+        }
+        const shiftPercent = -this.currentIndex * 100;
+        this.track.style.transform = `translateX(${shiftPercent}%)`;
+
+        // Update dots active state
+        this.dots.forEach((dot, idx) => {
+          if (idx === this.currentIndex) dot.classList.add('active');
+          else dot.classList.remove('active');
+        });
+
+        // force reflow if transition none to ensure smooth later
+        if (!useTransition) {
+          this.track.offsetHeight; // reflow
+          this.track.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        }
+      }
+
+      nextSlide() {
+        this.currentIndex = (this.currentIndex + 1) % this.totalSlides;
+        this.updateCarousel(true);
+      }
+
+      prevSlide() {
+        this.currentIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
+        this.updateCarousel(true);
+      }
+
+      goToSlide(index) {
+        if (index === this.currentIndex) return;
+        this.currentIndex = index;
+        this.updateCarousel(true);
+      }
+
+      startAutoPlay() {
+        if (this.autoInterval) clearInterval(this.autoInterval);
+        this.autoInterval = setInterval(() => {
+          // Only auto-advance if card is still being hovered and not paused by user interaction flag?
+          if (this.isHovering && this.card.matches(':hover')) {
+            this.nextSlide();
+          } else if (!this.card.matches(':hover')) {
+            // if not hovered, stop playing (clean)
+            this.stopAutoPlay();
+          }
+        }, 2800); // smooth, not too fast, elegant
+        this.isPlaying = true;
+      }
+
+      stopAutoPlay() {
+        if (this.autoInterval) {
+          clearInterval(this.autoInterval);
+          this.autoInterval = null;
+        }
+        this.isPlaying = false;
+      }
+
+      attachEventListeners() {
+        // Button events (stop propagation)
+        this.prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.stopAutoPlay();   // user interaction pauses auto temporarily
+          this.prevSlide();
+          // restart auto when hover still active after 3 sec? we can restart after a short delay if hover persists.
+          this.restartAutoPlayIfHovering();
+        });
+
+        this.nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.stopAutoPlay();
+          this.nextSlide();
+          this.restartAutoPlayIfHovering();
+        });
+
+        // Dot events
+        this.dots.forEach((dot) => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(dot.dataset.index, 10);
+            if (!isNaN(idx)) {
+              this.stopAutoPlay();
+              this.goToSlide(idx);
+              this.restartAutoPlayIfHovering();
+            }
+          });
+        });
+
+        // Hover events for card: start/stop auto when mouse enters/leaves
+        this.card.addEventListener('mouseenter', () => {
+          this.isHovering = true;
+          this.startAutoPlay();
+        });
+
+        this.card.addEventListener('mouseleave', () => {
+          this.isHovering = false;
+          this.stopAutoPlay();
+        });
+      }
+
+      restartAutoPlayIfHovering() {
+        // If card still hovered, restart after short delay (so that manual click doesn't cause immediate slide)
+        if (this.card.matches(':hover')) {
+          if (this.autoInterval) clearInterval(this.autoInterval);
+          this.autoInterval = setInterval(() => {
+            if (this.card.matches(':hover') && this.isHovering) {
+              this.nextSlide();
+            } else {
+              this.stopAutoPlay();
+            }
+          }, 2800);
+        }
+      }
+    }
+
+    // -------- Image Datasets (all high-res unsplash) ------
+    const channelLetterItems = [
+      {
+        title: "Front Lit Channel Letters",
+        desc: "Bright, bold illumination for maximum visibility",
+        images: [
+          "images/Div1-a.jpeg",
+          "images/Div1-b.jpeg",
+          "images/Div1-c.jpeg",
+          "images/Div1-d.jpeg",
+
+        ]
+      },
+
+
+      {
+        title: "Backlit / Halo-Lit Letters",
+        desc: "Elegant glow with light projecting onto the wall",
+        images: [
+          "images/Div2-a.jpeg",
+          "images/Div2-b.jpeg",
+          "images/Div2-c.jpeg",
+          "images/Div2-d.jpeg"
+        ]
+      },
+
+
+
+      {
+        title: "Reverse Channel Letters",
+        desc: "Sophisticated halo effect from behind",
+        images: [
+          "images/Div3-a.jpeg",
+          "images/Div3-b.jpeg",
+          "images/Div3-c.jpeg",
+          "images/Div3-d.jpeg"
+        ]
+      },
+
+
+
+      {
+        title: "Combination-Lit Letters",
+        desc: "Front and back illumination in one",
+        images: [
+          "images/Div4-a.jpeg",
+          "images/Div4-b.jpeg",
+          "images/Div4-c.jpeg",
+          "images/Div4-d.jpeg",
+          "images/Div4-e.jpeg"
+        ]
+      },
+
+
+
+      {
+        title: "Trimless Channel Letters",
+        desc: "Sleek, frameless modern design",
+        images: [
+          "images/Div5-a.jpeg",
+          "images/Div5-b.jpeg",
+          "images/Div5-c.jpeg",
+          "images/Div5-d.jpeg",
+        ]
+      },
+
+
+
+      {
+        title: "3D Dimensional Letters",
+        desc: "Premium depth and material finishes",
+        images: [
+          "images/Div6-a.jpeg",
+          "images/Div6-b.jpeg",
+          "images/Div6-c.jpeg",
+          "images/Div6-d.jpeg",
+        ]
+      },
+
+      {
+        title: "Raceway Mounted Letters",
+        desc: "Concealed wiring, clean installation",
+        images: [
+          "images/Div7-a.jpeg",
+          "images/Div7-b.jpeg",
+          "images/Div7-c.jpeg",
+          "images/Div7-d.jpeg",
+        ]
+      },
+
+      {
+        title: "Logo Channel Signs",
+        desc: "Custom brand logos in illuminated form",
+        images: [
+          "images/Div8-a.jpeg",
+          "images/Div8-b.jpeg",
+          "images/Div8-c.jpeg",
+          "images/Div8-d.jpeg",
+        ]
+      },
+
+      {
+        title: "Open Face-Lit Letters",
+        desc: "Vintage exposed bulb appearance",
+        images: [
+          "images/Div9-a.jpeg",
+          "images/Div9-b.jpeg",
+          "images/Div9-c.jpeg",
+          "images/Div9-d.jpeg",
+        ]
+      }
+    ];
+
+    function renderAllCards() {
+      const channelGrid = document.getElementById('channel-letters-grid');
+      channelLetterItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'service-card';
+        new SmoothCarousel(card, item.images, item.title, item.desc);
+        channelGrid.appendChild(card);
+      });
+    }
+
+    renderAllCards();
+  </script>
+  <style>
+    .process-step {
+      border-left: 2px solid rgba(44, 76, 110, 0.3);
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2C4C6E;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: #2C4C6E;
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+
+    .back-link:hover {
+      gap: 12px;
+      color: #1F3B57;
+    }
+
+    .why-us-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #E2E8F0;
+      padding: 1.5rem;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .why-us-card:hover {
+      border-color: #C4D0DC;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</body>
+
+</html>

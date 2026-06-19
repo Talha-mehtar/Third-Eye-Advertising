@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Third Eye Company — Signage &amp; 3D Props | Brand Builders</title>
+    <meta name="description"
+    content="Expert in custom signage boards, wayfinding systems, facade branding, and 3D props. Third Eye Company delivers precision-crafted visual solutions for commercial spaces." />
+    <meta name="google-site-verification" content="dFHT7mcCkWZtuldRv3u_Q9lvO_02X-VdavXcjZFpUSw" />
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A5F',
+                        secondary: '#5A6B7A',
+                        background: '#F8F7F4',
+                        surface: '#FFFFFF',
+                        text: '#1E2A36',
+                        accent: '#2C4C6E',
+                        'accent-hover': '#1F3B57',
+                        border: '#DCE2E8',
+                        ink: '#1E2A36',
+                        'ink-2': '#6B7B8F',
+                        'ink-3': '#8F9EAF',
+                    },
+                    fontFamily: {
+                        display: ['"Bebas Neue"', 'sans-serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        mono: ['"DM Mono"', 'monospace'],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        /* ---------- RESET / BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            background: #F8F7F4;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1E2A36;
+            background: #F8F7F4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ---------- 3D BUTTONS ---------- */
+        .btn-3d {
+            background: #2C4C6E;
+            color: #FFFFFF;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.1s ease;
+            box-shadow: 0 5px 0 #142433;
+            transform: translateY(-2px);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-3d:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #142433;
+            background: #1F3B57;
+        }
+
+        .btn-3d-outline {
+            background: transparent;
+            color: #2C4C6E;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: 1.5px solid #2C4C6E;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 #B0C4DE;
+            transform: translateY(-2px);
+            background: white;
+        }
+
+        .btn-3d-outline:hover {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #B0C4DE;
+            background: #F0F4F8;
+            color: #1F3B57;
+            border-color: #1F3B57;
+        }
+
+        .btn-whatsapp-3d {
+            background: #25D366;
+            color: #fff;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 5px 0 #1A9E4A;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp-3d:hover {
+            background: #1ebe5d;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1A9E4A;
+        }
+
+        /* ---------- GO TO TOP ---------- */
+        .go-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 52px;
+            height: 52px;
+            background: #2C4C6E;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 0 #142433;
+            transform: translateY(-2px);
+            transition: all 0.12s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s, transform 0.1s, box-shadow 0.1s;
+        }
+
+        .go-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .go-top-btn:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #142433;
+            background: #1F3B57;
+        }
+
+        .go-top-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            stroke-width: 2;
+        }
+
+        ::selection {
+            background: #2C4C6E;
+            color: #FFFFFF;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E6E9F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2C4C6E;
+            border-radius: 10px;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        #main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            padding: 0.5rem 0.75rem;
+            /* smaller on mobile */
+            background: transparent;
+            transition: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            #main-nav {
+                padding: 1.25rem 1rem;
+            }
+        }
+
+        #nav-pill {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(44, 76, 110, 0.25);
+            border-radius: 80px;
+            padding: 6px 14px;
+            /* smaller on mobile */
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 1200px;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 768px) {
+            #nav-pill {
+                padding: 12px 32px;
+                gap: 36px;
+                width: auto;
+            }
+        }
+
+        #nav-pill .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            color: #1E2A36;
+        }
+
+        @media (max-width: 430px) {
+            #nav-pill .logo-text {
+                font-size: 0.85rem;
+            }
+            #nav-pill svg {
+                width: 26px;
+                height: 18px;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #5A6B7A;
+            transition: color 0.2s;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2C4C6E;
+            transition: width 0.25s;
+        }
+
+        .nav-link:hover {
+            color: #1E2A36;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ---------- MOBILE MENU ---------- */
+        #mobile-menu {
+            position: fixed;
+            top: 80px;
+            left: 12px;
+            right: 12px;
+            z-index: 40;
+            border-radius: 20px;
+            padding: 24px 20px;
+            background: white;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(-12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1), opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        #mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #mobile-menu .nav-link {
+            font-size: 0.85rem;
+            padding: 6px 0;
+            display: inline-block;
+        }
+
+        @media (min-width: 768px) {
+            #mobile-menu {
+                display: none !important;
+            }
+        }
+
+        /* ---------- HERO ---------- */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('Retail.jpg');
+            background-size: cover;
+            background-position: center 40%;
+            background-repeat: no-repeat;
+        }
+
+        .hero-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.8rem, 10.5vw, 8rem);
+            line-height: 0.92;
+            letter-spacing: 0.01em;
+            color: #FFFFFF;
+        }
+
+        /* ---------- ANIMATIONS ---------- */
+        @keyframes revealUp {
+            from {
+                clip-path: inset(0 0 100% 0);
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                clip-path: inset(0 0 0% 0);
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal-line {
+            animation: revealUp 0.8s cubic-bezier(0.2, 1, 0.3, 1) both;
+        }
+        .reveal-fade {
+            animation: fadeUp 0.7s ease-out both;
+        }
+        .d1 {
+            animation-delay: 0.05s;
+        }
+        .d2 {
+            animation-delay: 0.2s;
+        }
+        .d3 {
+            animation-delay: 0.35s;
+        }
+        .d4 {
+            animation-delay: 0.55s;
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            color: #2C4C6E;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ---------- SERVICE CARDS ---------- */
+        .service-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: #C4D0DC;
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .coming-soon-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 42, 54, 0.92);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 10;
+            border-radius: 24px;
+        }
+
+        .service-card:hover .coming-soon-overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .typing-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #FFD966;
+            width: 0;
+            animation: typing 3s steps(11, end) infinite, blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            0% {
+                width: 0;
+            }
+            40% {
+                width: 100%;
+            }
+            60% {
+                width: 100%;
+            }
+            100% {
+                width: 0;
+            }
+        }
+
+        @keyframes blink-caret {
+            from,
+            to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: #FFD966;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .typing-text {
+                font-size: 1.2rem;
+                white-space: nowrap;
+                letter-spacing: 0.05em;
+            }
+        }
+
+        .card-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: #2C4C6E;
+            letter-spacing: 0.15em;
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.5rem, 2vw, 1.9rem);
+            letter-spacing: 0.02em;
+            color: #1E2A36;
+        }
+
+        .card-body {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #5A6B7A;
+        }
+
+        .tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.08em;
+            border: 1px solid #DCE2E8;
+            color: #6B7B8F;
+            padding: 4px 12px;
+            border-radius: 40px;
+            background: #F8FAFC;
+        }
+
+        .process-step {
+            border-left: 2px solid rgba(44, 76, 110, 0.3);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: -5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2C4C6E;
+        }
+
+        .diff-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            border: 1px solid #E2E8F0;
+            padding: 22px 24px;
+            transition: all 0.2s;
+        }
+        .diff-card:hover {
+            border-color: #C4D0DC;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-input {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            color: #1E2A36;
+            font-size: 0.9rem;
+            padding: 12px 18px;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            border-color: #2C4C6E;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 76, 110, 0.1);
+        }
+
+        .case-card {
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+        }
+        .case-card:active {
+            transform: translateY(-2px);
+        }
+
+        .dark-accent-bg {
+            background: #1E2A36;
+            color: #FFFFFF;
+        }
+        .dark-accent-bg .section-label {
+            color: #8F9EAF;
+        }
+        .dark-accent-bg .process-step p,
+        .dark-accent-bg .process-step .text-white {
+            color: #FFFFFF;
+        }
+        .dark-accent-bg .process-step p:not(.font-display) {
+            color: #CFDDEB;
+        }
+
+        .footer-link {
+            color: #8F9EAF;
+            transition: color 0.2s;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .footer-link:hover {
+            color: #2C4C6E;
+        }
+
+        /* ---------- RESPONSIVE TWEAKS ---------- */
+        @media (max-width: 768px) {
+
+            .btn-3d,
+            .btn-3d-outline,
+            .btn-whatsapp-3d {
+                padding: 10px 20px;
+                font-size: 0.6rem;
+            }
+
+            .go-top-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 46px;
+                height: 46px;
+            }
+
+            /* hero top padding — account for shorter navbar */
+            .hero-pt-mobile {
+                padding-top: 7rem !important;
+                /* 112px — enough below the compact navbar */
+            }
+        }
+
+        @media (max-width: 430px) {
+            .hero-pt-mobile {
+                padding-top: 6rem !important;
+                /* 96px on very small screens */
+            }
+            #nav-pill .btn-3d {
+                font-size: 0.55rem;
+                padding: 6px 14px;
+                box-shadow: 0 3px 0 #142433;
+            }
+            #nav-pill .btn-3d:hover {
+                box-shadow: 0 1px 0 #142433;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .hero-pt-mobile {
+                padding-top: 10rem !important;
+                /* pt-40 on desktop */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GO TO TOP -->
+    <button id="goTopBtn" class="go-top-btn" aria-label="Go to top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <!-- ====== NAVBAR ====== -->
+    <header id="main-nav">
+        <div id="nav-pill">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 shrink-0" aria-label="Third Eye Company">
+                <svg width="32" height="22" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="16" cy="10" rx="15" ry="9" stroke="#2C4C6E" stroke-width="1.5" />
+                    <circle cx="16" cy="10" r="4.5" fill="#2C4C6E" />
+                    <circle cx="16" cy="10" r="2" fill="#FFFFFF" />
+                    <line x1="1" y1="10" x2="6" y2="10" stroke="#2C4C6E" stroke-width="1.5" />
+                    <line x1="26" y1="10" x2="31" y2="10" stroke="#2C4C6E" stroke-width="1.5" />
+                </svg>
+                <span class="logo-text hidden sm:block">THIRD EYE</span>
+            </a>
+
+            <!-- Desktop Nav Links (hidden on mobile) -->
+            <ul class="hidden md:flex items-center gap-5 lg:gap-7 list-none">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#capabilities" class="nav-link">Process</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+
+            <!-- Desktop CTA (hidden on mobile) -->
+            <a href="#contact" class="btn-3d hidden md:inline-flex" style="padding: 10px 26px; font-size: 0.7rem;">
+                Initiate Project
+            </a>
+
+            <!-- Hamburger (mobile only) -->
+            <button id="menu-toggle" class="md:hidden flex flex-col gap-[5px] p-1.5" aria-label="Toggle menu">
+                <span class="w-6 h-px bg-[#1E2A36] block"></span>
+                <span class="w-4 h-px bg-[#2C4C6E] block"></span>
+                <span class="w-6 h-px bg-[#1E2A36] block"></span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- ====== MOBILE MENU (slide-down) ====== -->
+    <div id="mobile-menu">
+        <ul class="flex flex-col gap-4 list-none mb-6">
+            <li><a href="#home" class="nav-link text-base">Home</a></li>
+            <li><a href="#services" class="nav-link text-base">Services</a></li>
+            <li><a href="#capabilities" class="nav-link text-base">Process</a></li>
+            <li><a href="#about" class="nav-link text-base">About</a></li>
+        </ul>
+        <a href="#contact" class="btn-3d w-full justify-center">Initiate Project</a>
+    </div>
+
+    <!-- ====== HERO ====== -->
+    <section id="home" class="hero-bg min-h-[90vh] flex flex-col justify-end pb-16 px-6 lg:px-12 hero-pt-mobile">
+        <div class="max-w-screen-xl mx-auto w-full">
+            <p class="section-label reveal-fade d1 mb-5 text-white/80">✦ Signage &amp; 3D Props Specialists · Est. 2026</p>
+            <div class="mb-6">
+                <div class="overflow-hidden"><h1 class="hero-headline reveal-line d1">Where Brands</h1></div>
+                <div class="overflow-hidden"><h1 class="hero-headline reveal-line d2">Come to Life</h1></div>
+                <div class="overflow-hidden">
+                    <h1 class="hero-headline reveal-line d3"><span style="color:#FFD966; text-shadow:0 0 8px rgba(0,0,0,0.3);">Through Signage &amp; Props</span></h1>
+                </div>
+            </div>
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 reveal-fade d4">
+                <p class="text-base lg:text-lg leading-relaxed max-w-xl text-white/90 drop-shadow-md">
+                    Expert in custom signage boards, wayfinding systems and facade branding. Precision-crafted visual solutions that make your brand impossible to ignore.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#contact" class="btn-3d">Request a Quote</a>
+                    <a href="#work" class="btn-3d-outline bg-white/10 backdrop-blur-sm" style="background:rgba(255,255,255,0.15); border-color:white; color:white; box-shadow:0 4px 0 #4a627a;">
+                        View Case Studies
+                    </a>
+                </div>
+            </div>
+            <div class="mt-14 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-px h-8 bg-white/50"></div>
+                    <span class="font-mono text-xs uppercase text-white/70">Scroll to explore</span>
+                </div>
+                <div class="text-right">
+                    <p class="font-display text-5xl text-white drop-shadow">100<span style="color:#FFD966;">+</span></p>
+                    <p class="font-mono text-xs uppercase text-white/70">Projects Executed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SERVICES ====== -->
+    <section id="services" class="py-24 lg:py-32 px-6 lg:px-12 fade-in-section bg-[#F8F7F4]">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between mb-14 gap-6">
+                <div>
+                    <p class="section-label mb-3">02 — Core Services</p>
+                    <h2 class="font-display text-5xl lg:text-7xl text-[#1E2A36] leading-none">VISUAL<br /><span style="color:#2C4C6E;">MASTERY.</span></h2>
+                </div>
+                <p class="text-sm max-w-sm text-[#6B7B8F]">From attention-grabbing signage to immersive 3D props — we craft visual experiences that define spaces.</p>
+            </div>
+
+            <!-- Row 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <a href="Facade & Exterior Signage final.html" class="service-card p-8 block transition-all hover:scale-[1.02] no-underline" style="display:block; text-decoration:none; color:inherit;">
+                    <div class="flex justify-between items-start mb-6">
+                        <p class="card-number">01</p>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
+                    </div>
+                    <img src="images/Div3-a.jpeg" alt="Facade & Exterior Signage" class="w-full h-80 object-cover rounded-xl mb-5" />
+                    <p class="card-title">Facade &amp; Exterior Signage</p>
+                    <p class="card-body">Illuminated logos, architectural cladding, monument signs, and digital displays that command attention 24/7.</p>
+                    <div class="card-tags flex flex-wrap gap-2 mt-5"><span class="tag">Outdoor Branding</span><span class="tag">Cladding</span><span class="tag">LED Displays</span></div>
+                </a>
+
+                <div class="service-card p-8">
+                    <a href="Way Finding Final.html" class="block transition-all hover:scale-[1.02] no-underline" style="display:block; text-decoration:none; color:inherit;">
+                        <div class="flex justify-between items-start mb-6">
+                            <p class="card-number">02</p>
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="1.5"><circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3" /></svg>
+                        </div>
+                        <img src="./Way Finding Images/Div6.jpeg" alt="Wayfinding Systems" class="w-full h-80 object-cover rounded-xl mb-5" />
+                        <p class="card-title">Wayfinding Systems</p>
+                        <p class="card-body">IT parks, malls, hospitals, ADA compliant signage. Intuitive navigation systems that enhance user experience.</p>
+                        <div class="card-tags flex flex-wrap gap-2 mt-5"><span class="tag">Navigation</span><span class="tag">Signage</span><span class="tag">ADA Compliant</span></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="service-card p-7">
+                    <a href="Virtual Merchandise final.html" class="block transition-all hover:scale-[1.02] no-underline" style="display:block; text-decoration:none; color:inherit;">
+                        <p class="card-number">03</p>
+                        <img src="./Virtual Merchandise Images/Main Cover.jpeg" alt="Virtual Merchandise" class="w-full h-80 object-cover rounded-xl mb-5" />
+                        <p class="card-title">Virtual Merchandise Window Shopping</p>
+                        <p class="card-body">Immersive storefront windows, seasonal props, and large-format 3D installations that stop foot traffic.</p>
+                        <div class="card-tags flex flex-wrap gap-2 mt-4"><span class="tag">Storefront</span><span class="tag">Installations</span><span class="tag">Seasonal Props</span></div>
+                    </a>
+                </div>
+
+                <div class="service-card p-7">
+                    <a href="Custom Fixtures & Furniture Final.html" class="block transition-all hover:scale-[1.02] no-underline" style="display:block; text-decoration:none; color:inherit;">
+                        <p class="card-number">04</p>
+                        <img src="./Customm Furniture Images/Main Cover.jpg" alt="Custom Fixtures & Furniture" class="w-full h-80 object-cover rounded-xl mb-5" />
+                        <p class="card-title">Custom Fixtures &amp; Furniture</p>
+                        <p class="card-body">Commercial-grade metal, steel and timber: display racks, shelving, checkout counters.</p>
+                        <div class="card-tags flex flex-wrap gap-2 mt-4"><span class="tag">Metal Fab</span><span class="tag">Woodwork</span><span class="tag">Counters</span></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Row 3: Turnkey with "Coming Soon" overlay -->
+            <div class="grid grid-cols-1 gap-6">
+                <div class="service-card p-8" style="cursor:pointer;">
+                    <div class="coming-soon-overlay">
+                        <div class="typing-container"><div class="typing-text">COMING SOON</div></div>
+                    </div>
+                    <div class="flex justify-between items-start mb-6">
+                        <p class="card-number">05</p>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C4C6E" stroke-width="1.3"><path d="M3 9l1-5h16l1 5" /><rect x="2" y="9" width="20" height="12" rx="2.5" /><path d="M9 9v12M15 9v12M2 14h20" /></svg>
+                    </div>
+                    <img src="./Retail.jpg" alt="Turnkey Retail Projects" class="w-full h-80 object-cover rounded-xl mb-5" />
+                    <p class="card-title">Turnkey Retail Projects</p>
+                    <p class="card-body">Complete store environments: fit-outs, flooring, lighting, fixture layout. Single-contractor execution.</p>
+                    <div class="card-tags flex flex-wrap gap-2 mt-5"><span class="tag">Fit-Outs</span><span class="tag">Flooring</span><span class="tag">Lighting</span></div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-[#DCE2E8] flex justify-between items-center flex-wrap gap-4">
+                <p class="text-sm text-[#6B7B8F]">All services delivered under single contract.</p>
+                <a href="#contact" class="btn-3d-outline">Request a Service Brief →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PROCESS (dark) ====== -->
+    <section id="capabilities" class="py-24 px-6 lg:px-12 fade-in-section dark-accent-bg">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/3">
+                    <p class="section-label text-[#A6C1E0] mb-4">03 — Our Process</p>
+                    <h2 class="font-display text-5xl lg:text-6xl text-white leading-none tracking-wide mb-6">VISION<br />TO<br /><span style="color:#A6C1E0;">REALITY.</span></h2>
+                    <p class="text-sm text-gray-300">A disciplined four-phase methodology that removes ambiguity.</p>
+                </div>
+                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="process-step">
+                        <p class="font-mono text-xs text-[#A6C1E0] mb-2">PHASE 01</p>
+                        <p class="font-display text-2xl text-white mb-2">BRIEF &amp; SURVEY</p>
+                        <p class="text-sm text-gray-300">Site assessment, stakeholder alignment.</p>
+                    </div>
+                    <div class="process-step">
+                        <p class="font-mono text-xs text-[#A6C1E0] mb-2">PHASE 02</p>
+                        <p class="font-display text-2xl text-white mb-2">DESIGN &amp; APPROVE</p>
+                        <p class="text-sm text-gray-300">3D visualizations &amp; material boards.</p>
+                    </div>
+                    <div class="process-step">
+                        <p class="font-mono text-xs text-[#A6C1E0] mb-2">PHASE 03</p>
+                        <p class="font-display text-2xl text-white mb-2">FABRICATE &amp; DELIVER</p>
+                        <p class="text-sm text-gray-300">In-house certified manufacturing.</p>
+                    </div>
+                    <div class="process-step">
+                        <p class="font-mono text-xs text-[#A6C1E0] mb-2">PHASE 04</p>
+                        <p class="font-display text-2xl text-white mb-2">INSTALL &amp; HAND OVER</p>
+                        <p class="text-sm text-gray-300">Precision installation, snag clearance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CASE STUDIES ====== -->
+    <section id="work" class="py-24 px-6 lg:px-12 fade-in-section bg-white">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <p class="section-label mb-3">04 — Selected Work</p>
+                    <h2 class="font-display text-5xl lg:text-7xl text-[#1E2A36] leading-none">CASE<br /><span style="color:#2C4C6E;">STUDIES.</span></h2>
+                </div>
+                <a href="#" class="btn-3d-outline hidden lg:inline-flex">View All Work</a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <a href="#" class="case-card border border-[#E2E8F0] rounded-2xl overflow-hidden bg-white transition-all" onclick="event.preventDefault(); window.location.href='/case-study-signage'; alert('Case study: Corporate signage & facade branding rollout.'); return false;">
+                    <div class="h-64 overflow-hidden rounded-xl"><img src="The-Collective.jpeg" alt="Corporate Signage Project" class="w-full h-full object-cover" /></div>
+                    <div class="p-7">
+                        <div class="flex justify-between mb-2"><span class="font-mono text-xs text-[#2C4C6E]">Props. Mumbai</span><span class="text-xs text-[#8F9EAF]">2026</span></div>
+                        <h3 class="font-display text-3xl text-[#1E2A36] mb-2">The Collective</h3>
+                        <p class="text-sm text-[#6B7B8F]">Created eye-catching window displays and 3D Prop .</p>
+                    </div>
+                </a>
+
+                <a href="#" class="case-card border border-[#E2E8F0] rounded-2xl overflow-hidden bg-white transition-all" onclick="event.preventDefault(); window.location.href='/case-study-wayfinding-system'; alert('Case study: Campus wayfinding system.'); return false;">
+                    <div class="h-64 overflow-hidden rounded-xl"><img src="./karl lagerfeld.jpg" alt="Wayfinding System" class="w-full h-full object-cover" /></div>
+                    <div class="p-7">
+                        <div class="flex justify-between mb-2"><span class="font-mono text-xs text-[#2C4C6E]">karl lagerfeld</span><span class="text-xs text-[#8F9EAF]">2026</span></div>
+                        <h3 class="font-display text-3xl text-[#1E2A36] mb-2">karl lagerfeld</h3>
+                        <p class="text-sm text-[#6B7B8F]">Created Custom furniture for karl lagerfeld.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== ABOUT ====== -->
+    <section id="about" class="py-24 px-6 lg:px-12 fade-in-section bg-[#F8F7F4]">
+        <div class="max-w-screen-xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <p class="section-label mb-5">05 — Why Third Eye</p>
+                <h2 class="font-display text-5xl lg:text-6xl text-[#1E2A36] leading-none mb-8">ONE TEAM.<br />TOTAL<br /><span style="color:#2C4C6E;">CONTROL.</span></h2>
+                <p class="text-base text-[#5A6B7A] mb-6">Most brand builds fail at handover between agencies. We eliminated that gap entirely — single point of contact from concept to installation.</p>
+                <a href="#contact" class="btn-3d">Start a Conversation</a>
+            </div>
+            <div class="space-y-5">
+                <div class="diff-card"><span class="font-display text-5xl text-[#2C4C6E] block mb-2">01</span>
+                    <p class="font-semibold text-[#1E2A36]">Single-Source Accountability</p>
+                    <p class="text-sm text-[#6B7B8F]">One contract, one team. No blame shifting.</p>
+                </div>
+                <div class="diff-card"><span class="font-display text-5xl text-[#2C4C6E] block mb-2">02</span>
+                    <p class="font-semibold text-[#1E2A36]">In-House Fabrication</p>
+                    <p class="text-sm text-[#6B7B8F]">Certified manufacturing facilities.</p>
+                </div>
+                <div class="diff-card"><span class="font-display text-5xl text-[#2C4C6E] block mb-2">03</span>
+                    <p class="font-semibold text-[#1E2A36]">National Reach, Local Precision</p>
+                    <p class="text-sm text-[#6B7B8F]">Operational across 22+ cities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact" class="py-24 px-6 lg:px-12 fade-in-section bg-white border-t border-[#E2E8F0]">
+        <div class="max-w-screen-xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <p class="section-label mb-5">06 — Contact</p>
+                <h2 class="font-display text-5xl lg:text-7xl text-[#1E2A36] leading-none mb-8">LET'S<br />BUILD<br /><span style="color:#2C4C6E;">SOMETHING.</span></h2>
+                <p class="text-base text-[#5A6B7A] mb-10">Share your brief and we'll respond within one business day.</p>
+                <div class="space-y-5 mb-10">
+                    <div><p class="font-mono text-xs text-[#2C4C6E]">EMAIL</p><a href="mailto:projects@thirdeyecompany.in" class="text-[#1E2A36]">projects@thirdeyecompany.in</a></div>
+                    <div><p class="font-mono text-xs text-[#2C4C6E]">PHONE</p><a href="tel:+919167377624" class="text-[#1E2A36]">+91 9167377624</a></div>
+                </div>
+                <div class="rounded-2xl p-6 bg-[#F0F4F8] border border-[#DCE2E8]">
+                    <p class="font-mono text-xs uppercase mb-2 text-[#2C4C6E]">Prefer a quick chat?</p>
+                    <a href="https://wa.me/919167377624" target="_blank" class="btn-whatsapp-3d w-full justify-center">Chat on WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="rounded-2xl p-8 lg:p-10 bg-white border border-[#E2E8F0] shadow-sm">
+                <p class="font-display text-2xl text-[#1E2A36] mb-6">Send Us Your Brief</p>
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="e290856d-ea86-4876-8b77-3ed1a91c5189" />
+                    <input type="hidden" name="redirect" value="https://thirdeyecompany.in" />
+
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <input type="text" name="First Name" placeholder="First Name" class="form-input" required />
+                        <input type="text" name="Last Name" placeholder="Last Name" class="form-input" required />
+                    </div>
+
+                    <input type="text" name="Company or Brand" placeholder="Company / Brand" class="form-input mb-4" required />
+                    <input type="email" name="Work Email" placeholder="Work Email" class="form-input mb-4" required />
+
+                    <select name="Project Type" class="form-input mb-4">
+                        <option>Facade &amp; Exterior Signage</option>
+                        <option>Wayfinding Systems</option>
+                        <option>VM &amp; 3D Props</option>
+                        <option>Custom Fixtures &amp; Furniture</option>
+                        <option>OTHERS</option>
+                    </select>
+
+                    <textarea name="Project Brief" rows="3" placeholder="Project brief..." class="form-input mb-5 resize-none"></textarea>
+
+                    <button type="submit" class="btn-3d w-full justify-center">Initiate Project Brief →</button>
+
+                    <div class="or-divider flex items-center gap-3 my-5"><span class="text-xs text-[#8F9EAF]">or</span></div>
+                    <a href="https://wa.me/919167377624" target="_blank" class="btn-whatsapp-3d w-full justify-center">Message on WhatsApp</a>
+                </form>
+                <p id="form-success" class="hidden mt-5 text-center text-xs font-mono text-[#2C4C6E]">✓ BRIEF RECEIVED — WE'LL BE IN TOUCH SOON.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="bg-[#F0F4F8] border-t border-[#DCE2E8] px-6 lg:px-12 pt-16 pb-10">
+        <div class="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+            <div>
+                <div class="flex gap-3 items-center mb-4">
+                    <svg width="24" height="18" viewBox="0 0 32 20" fill="none"><ellipse cx="16" cy="10" rx="15" ry="9" stroke="#2C4C6E" stroke-width="1.3" /><circle cx="16" cy="10" r="4.5" fill="#2C4C6E" /><circle cx="16" cy="10" r="2" fill="#F0F4F8" /></svg>
+                    <span class="font-display text-sm">THIRD EYE COMPANY</span>
+                </div>
+                <p class="text-sm text-[#6B7B8F] mb-5">Turning visions into reality. Precision built, nationally delivered.</p>
+                <div class="flex gap-4"><a href="#" class="footer-link">IN</a><a href="#" class="footer-link">IG</a><a href="#" class="footer-link">BE</a></div>
+            </div>
+            <div>
+                <p class="font-mono text-xs text-[#2C4C6E] mb-4">Services</p>
+                <ul class="space-y-2">
+                    <li><a href="#services" class="footer-link">Facade Signage</a></li>
+                    <li><a href="#services" class="footer-link">Wayfinding</a></li>
+                    <li><a href="#services" class="footer-link">Virtual Merchandise &amp; Window Shopping</a></li>
+                    <li><a href="#services" class="footer-link">Custom Fixtures &amp; Furniture</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-mono text-xs text-[#2C4C6E] mb-4">Company</p>
+                <ul class="space-y-2">
+                    <li><a href="#about" class="footer-link">About Us</a></li>
+                    <li><a href="#work" class="footer-link">Case Studies</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-mono text-xs text-[#2C4C6E] mb-4">Get In Touch</p>
+                <p class="text-sm text-[#6B7B8F]">
+                    <a href="mailto:projects@thirdeyecompany.in" class="hover:text-[#2C4C6E]">projects@thirdeyecompany.in</a><br />
+                    <a href="tel:+919167377624" class="hover:text-[#2C4C6E]">+91 9167377624</a><br />
+                    Mumbai, India
+                </p>
+            </div>
+        </div>
+        <div class="pt-6 border-t border-[#DCE2E8] text-center text-xs text-[#8F9EAF]">© 2026 THIRD EYE COMPANY. ALL RIGHTS RESERVED.</div>
+    </footer>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script>
+        // ---- Fade-in observer ----
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-section').forEach(s => observer.observe(s));
+
+        // ---- Nav scroll shadow (keeps pill clean) ----
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // ---- Mobile menu toggle (slide + visibility) ----
+        const toggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        toggle.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(open));
+        });
+
+        // ---- Close mobile menu on link click ----
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ---- Smooth anchor scroll (exclude case-card) ----
+        document.querySelectorAll('a[href^="#"]:not(.case-card)').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    // close mobile menu if open
+                    mobileMenu.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // ---- Go to Top ----
+        const goTopBtn = document.getElementById('goTopBtn');
+        window.addEventListener('scroll', () => {
+            goTopBtn.classList.toggle('visible', window.scrollY > 500);
+        });
+        goTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ---- Reset form on pageshow ----
+        window.addEventListener('pageshow', () => {
+            const form = document.querySelector('form');
+            if (form) form.reset();
+        });
+
+        // ---- Also close menu on resize to desktop ----
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                mobileMenu.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
